@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr Samah Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', Tahoma, Arial, sans-serif; }
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(192, 38, 211, 0.22), transparent 40%),
+      radial-gradient(circle at 85% 18%, rgba(244, 63, 94, 0.20), transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(124, 58, 237, 0.18), transparent 48%),
+      linear-gradient(160deg, #fdf4ff 0%, #f5f3ff 52%, #fff1f2 100%);
+    color: #1e1b4b;
+    min-height: 100vh;
+    padding-bottom: 85px;
+  }
+
+  /* لوحة اسم المتجر الكريستالية: سلة يمين، اسم وعبارة جمال منتصف، إدارة يسار */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.56), rgba(250, 232, 255, 0.42), rgba(255, 228, 230, 0.46));
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+    padding: 13px 0 0;
+    box-shadow: 0 10px 30px rgba(107, 33, 168, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    overflow: hidden;
+  }
+  .wrap { max-width: 1150px; margin: auto; padding: 0 14px; }
+  .header-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+  .corner-right { justify-self: start; }
+  .corner-left { justify-self: end; }
+  .brand-center { text-align: center; }
+  .brand-center h1 {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    background: linear-gradient(95deg, #581c87, #a21caf, #db2777);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-center p { font-size: 11.5px; font-weight: 800; color: #701a75; margin-top: 1px; }
+
+  /* شريط النشرة التلفزيوني المتحرك من اليسار إلى اليمين ملتصق باللوحة العليا */
+  .news-ticker {
+    width: 100%;
+    overflow: hidden;
+    direction: ltr;
+    background: linear-gradient(90deg, rgba(88, 28, 135, 0.88), rgba(162, 28, 175, 0.88), rgba(219, 39, 119, 0.88));
+    border-top: 1px solid rgba(255, 255, 255, 0.65);
+    padding: 6px 0;
+  }
+  .news-track {
+    display: inline-flex;
+    white-space: nowrap;
+    will-change: transform;
+    animation: tickerLeftToRight 18s linear infinite;
+  }
+  .news-ticker:hover .news-track { animation-play-state: paused; }
+  .news-item {
+    direction: rtl;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 0 28px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  @keyframes tickerLeftToRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+  }
+
+  /* أزرار كريستالية عصرية */
+  button {
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 14px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(126, 34, 206, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  button:hover { transform: translateY(-1.5px); box-shadow: 0 10px 22px rgba(162, 28, 175, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+  button:active { transform: scale(0.96); }
+  .btn-light { background: rgba(255, 255, 255, 0.68); color: #6b21a8; }
+  .btn-pink { background: linear-gradient(135deg, rgba(236, 72, 153, 0.85), rgba(225, 29, 72, 0.85)); color: #fff; }
+  .btn-dark { background: linear-gradient(135deg, rgba(59, 7, 100, 0.86), rgba(112, 26, 117, 0.86)); color: #fff; }
+  .btn-purple { background: linear-gradient(135deg, rgba(126, 34, 206, 0.88), rgba(219, 39, 119, 0.88)); color: #fff; }
+  .btn-danger { background: linear-gradient(135deg, rgba(225, 29, 72, 0.88), rgba(190, 18, 60, 0.88)); color: #fff; padding: 6px 11px; font-size: 12px; }
+  .btn-edit { background: rgba(243, 232, 255, 0.78); color: #5b21b6; padding: 6px 11px; font-size: 12px; }
+
+  /* أيقونات الحسابات 4D باصطفاف عرضي داخل لوحة أهلاً بكم */
+  .social-row-4d {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    perspective: 700px;
+  }
+  .icon-4d {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    transform-style: preserve-3d;
+    transform: translateZ(6px) rotateX(6deg);
+    box-shadow:
+      0 10px 20px rgba(59, 7, 100, 0.22),
+      0 4px 0 rgba(30, 27, 75, 0.28),
+      inset 0 2px 4px rgba(255, 255, 255, 0.75);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+  .icon-4d:hover {
+    transform: translateZ(18px) translateY(-4px) rotateX(0deg) rotateY(-6deg) scale(1.07);
+    box-shadow:
+      0 18px 28px rgba(134, 25, 143, 0.32),
+      0 6px 0 rgba(30, 27, 75, 0.32),
+      inset 0 2px 6px rgba(255, 255, 255, 0.92);
+  }
+  .icon-4d:active {
+    transform: translateZ(2px) translateY(2px) scale(0.95);
+  }
+  .icon-4d svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+  }
+  .av-wa { background: linear-gradient(145deg, #22c55e, #15803d); }
+  .av-ig { background: linear-gradient(145deg, #facc15, #ec4899, #7e22ce); }
+  .av-tt { background: linear-gradient(145deg, #1f2937, #090d16, #db2777); }
+  .av-fb { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
+
+  /* زر إشعار التحدث مع صاحب المتجر المستقل */
+  .chat-float-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 11px 16px;
+    background: linear-gradient(135deg, #db2777, #7e22ce);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 12px 28px rgba(126, 34, 206, 0.35);
+  }
+  .chat-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+  }
+
+  .box {
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 22px;
+    padding: 18px;
+    margin-top: 18px;
+    box-shadow: 0 12px 28px rgba(126, 34, 206, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .hidden { display: none !important; }
+
+  /* فيكة العد التنازلي لرأس السنة 2027 */
+  .ny-box {
+    position: relative;
+    margin-top: 16px;
+    padding: 20px 16px;
+    border-radius: 24px;
+    text-align: center;
+    background: linear-gradient(125deg, rgba(107, 33, 168, 0.34), rgba(219, 39, 119, 0.28), rgba(244, 63, 94, 0.32));
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 14px 32px rgba(134, 25, 143, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+  }
+  .ny-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 900;
+    color: #701a75;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .ny-title { font-size: 20px; font-weight: 900; color: #3b0764; margin-bottom: 4px; }
+  .ny-sub { font-size: 13px; font-weight: 700; color: #4a044e; margin-bottom: 14px; }
+  .ny-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(64px, 1fr));
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .ny-cell {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    padding: 10px 6px;
+    box-shadow: 0 6px 16px rgba(107, 33, 168, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+  .ny-num {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(95deg, #581c87, #db2777);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ny-lbl { font-size: 12px; font-weight: 800; color: #581c87; margin-top: 2px; }
+
+  /* لوحة الترحيب الثابتة متضمنة أيقونات الحسابات */
+  .welcome-banner {
+    position: relative;
+    background: linear-gradient(125deg, rgba(126, 34, 206, 0.42), rgba(192, 38, 211, 0.34), rgba(244, 63, 94, 0.38));
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    color: #2e1065;
+    border-radius: 26px;
+    padding: 26px 22px;
+    margin-top: 18px;
+    box-shadow: 0 18px 36px rgba(134, 25, 143, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+    text-align: center;
+    overflow: hidden;
+  }
+  .welcome-banner h2 { font-size: 24px; font-weight: 900; color: #3b0764; margin-bottom: 6px; }
+  .welcome-banner p { font-size: 14px; font-weight: 700; color: #4a044e; }
+
+  /* لوحة الإعلانات الاحترافية أسفل لوحة الترحيب: صورة متناسقة يسار وتفاصيل وسعر وخصم يمين */
+  .ad-board {
+    position: relative;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.72), rgba(250, 232, 255, 0.62), rgba(255, 228, 230, 0.66));
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+    padding: 20px;
+    margin-top: 16px;
+    min-height: 220px;
+    box-shadow: 0 18px 36px rgba(134, 25, 143, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    overflow: hidden;
+  }
+  .ad-board-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 180px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  }
+  @media (min-width: 720px) {
+    .ad-board-inner.has-img {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+  }
+  .ad-board-slide-out { transform: translateX(-45px); opacity: 0; }
+  .ad-details { flex: 1; text-align: center; }
+  @media (min-width: 720px) {
+    .ad-board-inner.has-img .ad-details { text-align: right; }
+  }
+  .discount-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #e11d48, #be185d);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 4px 13px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
+  }
+  .ad-details h3 { font-size: 22px; font-weight: 900; color: #3b0764; margin-bottom: 6px; }
+  .ad-details p { font-size: 14px; font-weight: 700; color: #4a044e; }
+  .ad-price-box {
+    margin-top: 12px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(240, 171, 252, 0.8);
+    padding: 7px 15px;
+    border-radius: 14px;
+  }
+  .old-price { font-size: 13px; font-weight: 700; color: #64748b; text-decoration: line-through; }
+  .new-price { font-size: 18px; font-weight: 900; color: #be185d; }
+  .ad-media {
+    width: 100%;
+    max-width: 260px;
+    height: 180px;
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 24px rgba(59, 7, 100, 0.16);
+  }
+  .ad-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* البحث وأزرار الأقسام */
+  .search-input, .field {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(217, 70, 239, 0.35);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(8px);
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+  }
+  .search-input:focus, .field:focus { border-color: #9333ea; background: rgba(255, 255, 255, 0.95); }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .cat-btn {
+    background: rgba(255, 255, 255, 0.62);
+    color: #581c87;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+  .cat-btn.active {
+    background: linear-gradient(135deg, rgba(126, 34, 206, 0.88), rgba(219, 39, 119, 0.88));
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* شبكة المنتجات */
+  .sec-title { font-size: 18px; font-weight: 900; color: #4a044e; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (min-width: 680px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 980px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(126, 34, 206, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(147, 51, 234, 0.16); }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 14px;
+    background: rgba(253, 244, 255, 0.8);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(250, 232, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #701a75;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 9px;
+  }
+  .prod-name { font-size: 15px; font-weight: 800; color: #1e1b4b; }
+  .prod-desc { font-size: 12px; font-weight: 600; color: #64748b; }
+  .price-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .price { font-size: 15px; font-weight: 900; color: #be185d; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0; }
+  @media (min-width: 680px) { .form-grid { grid-template-columns: repeat(3, 1fr); } }
+  .list-item {
+    background: rgba(253, 244, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid rgba(217, 70, 239, 0.25); padding-bottom: 10px; margin-bottom: 14px; }
+  .msg-box { color: #15803d; background: rgba(220, 252, 231, 0.85); padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 10px; }
+  .err-box { color: #be123c; background: rgba(255, 228, 230, 0.85); padding: 8px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 8px; }
+  footer { text-align: center; margin-top: 36px; color: #6b21a8; font-size: 13px; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <!-- الزاوية اليمنى العليا: السلة -->
+    <div class="corner-right">
+      <button type="button" class="btn-light" onclick="openBox('cartSection')">السلة (<span id="cartCount">0</span>)</button>
+    </div>
+
+    <!-- المنتصف: اسم المتجر وعبارة الجمال -->
+    <div class="brand-center">
+      <h1>Dr Samah Store</h1>
+      <p>إشراقة جمالك تبدأ هنا بلمسة عناية استثنائية</p>
+    </div>
+
+    <!-- الزاوية اليسرى العليا: الإدارة -->
+    <div class="corner-left">
+      <button type="button" class="btn-dark" onclick="openAdmin()">الإدارة (<span id="unreadCount">0</span>)</button>
+    </div>
+  </div>
+
+  <!-- شريط النشرة التلفزيوني المتحرك من اليسار إلى اليمين -->
+  <div class="news-ticker" aria-label="شريط النشرة">
+    <div id="newsTrack" class="news-track"></div>
+  </div>
+</header>
+
+<!-- زر إشعار التحدث مع صاحب المتجر المستقل -->
+<button type="button" class="chat-float-btn" onclick="openBox('talkSection')">
+  <span class="chat-dot"></span>
+  <span>التحدث مع صاحب المتجر</span>
+</button>
+
+<div class="wrap">
+
+  <!-- صندوق دخول المدير -->
+  <div id="loginSection" class="box hidden" style="max-width:420px;margin-left:auto;margin-right:auto;text-align:center;">
+    <h3 style="margin-bottom:10px;color:#6b21a8;">تسجيل دخول المدير</h3>
+    <input type="password" id="adminPass" class="field" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') checkPass()">
+    <div id="passErr" class="err-box hidden">كلمة المرور غير صحيحة</div>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+      <button type="button" class="btn-purple" onclick="checkPass()">دخول</button>
+      <button type="button" class="btn-light" onclick="hideBox('loginSection')">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- لوحة تحكم المدير -->
+  <div id="adminSection" class="box hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="color:#6b21a8;">لوحة تحكم Dr Samah Store</h2>
+      <button type="button" class="btn-danger" onclick="hideBox('adminSection')">إغلاق اللوحة</button>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="btn-purple" onclick="showAdminTab('tabProd')">المنتجات</button>
+      <button type="button" class="btn-light" onclick="showAdminTab('tabBan')">الإعلانات</button>
+      <button type="button" class="btn-light" onclick="showAdminTab('tabNews')">شريط النشرة</button>
+      <button type="button" class="btn-light" onclick="showAdminTab('tabMsg')">الرسائل الواردة</button>
+    </div>
+
+    <!-- تبويب المنتجات -->
+    <div id="tabProd">
+      <h3 id="prodFormTitle">إضافة منتج جديد</h3>
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <input type="text" id="pName" class="field" placeholder="اسم المنتج">
+        <input type="number" id="pPrice" class="field" placeholder="السعر بالدينار">
+        <select id="pCat" class="field"></select>
+        <input type="text" id="pImg" class="field" placeholder="رابط صورة (اختياري)">
+        <input type="text" id="pDesc" class="field" placeholder="وصف مختصر">
+        <select id="pStock" class="field">
+          <option value="1">متوفر</option>
+          <option value="0">نفذت الكمية</option>
+        </select>
+      </div>
+      <button type="button" class="btn-purple" onclick="saveProd()">حفظ المنتج</button>
+      <button type="button" id="cancelEdit" class="btn-light hidden" onclick="resetProdForm()">إلغاء التعديل</button>
+      <div id="adminProdList" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- تبويب الإعلانات -->
+    <div id="tabBan" class="hidden">
+      <h3>إضافة إعلان جديد</h3>
+      <div class="form-grid">
+        <input type="text" id="bTitle" class="field" placeholder="عنوان الإعلان">
+        <input type="text" id="bSub" class="field" placeholder="تفاصيل الإعلان">
+        <input type="text" id="bImg" class="field" placeholder="رابط صورة (تظهر بالجهة اليسرى)">
+        <input type="text" id="bPrice" class="field" placeholder="السعر الجديد (مثال: 15,000 د.ع)">
+        <input type="text" id="bOldPrice" class="field" placeholder="السعر قبل الخصم (اختياري)">
+        <input type="text" id="bBadge" class="field" placeholder="علامة الخصم (مثال: خصم 25%)">
+      </div>
+      <button type="button" class="btn-purple" onclick="addBan()">نشر الإعلان</button>
+      <div id="adminBanList" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- تبويب شريط النشرة -->
+    <div id="tabNews" class="hidden">
+      <h3>تعديل شريط النشرة</h3>
+      <div style="margin:10px 0;">
+        <input type="text" id="newsInput" class="field" placeholder="اكتب عبارة شريط النشرة المتحرك...">
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-purple" onclick="saveNews()">حفظ عبارة الشريط</button>
+        <button type="button" class="btn-light" onclick="resetNews()">استعادة العبارة الافتراضية</button>
+      </div>
+      <div id="newsSavedMsg" class="msg-box hidden">تم تحديث شريط النشرة بنجاح.</div>
+    </div>
+
+    <!-- تبويب الرسائل الواردة -->
+    <div id="tabMsg" class="hidden">
+      <h3>الرسائل المرسلة من الزبائن</h3>
+      <div id="adminMsgList" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- صندوق التحدث مع صاحب المتجر -->
+  <div id="talkSection" class="box hidden" style="max-width:520px;margin-left:auto;margin-right:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="color:#86198f;">التحدث مع صاحب المتجر</h3>
+      <button type="button" class="btn-light" onclick="hideBox('talkSection')">إغلاق</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <input type="text" id="msgName" class="field" placeholder="اكتب اسمك *">
+      <input type="tel" id="msgPhone" class="field" placeholder="اكتب رقم هاتفك *">
+      <textarea id="msgText" rows="3" class="field" placeholder="اكتب رسالتك لصاحب المتجر *"></textarea>
+    </div>
+    <div id="talkDone" class="msg-box hidden">تم إرسال رسالتك إلى صاحب المتجر بنجاح.</div>
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn-purple" onclick="sendMsg(false)">إرسال الرسالة للإدارة</button>
+      <button type="button" class="btn-pink" onclick="sendMsg(true)">إرسال عبر واتساب</button>
+    </div>
+  </div>
+
+  <!-- سلة المشتريات -->
+  <div id="cartSection" class="box hidden" style="max-width:540px;margin-left:auto;margin-right:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="color:#6b21a8;">سلة المشتريات</h3>
+      <button type="button" class="btn-light" onclick="hideBox('cartSection')">إغلاق</button>
+    </div>
+    <div id="cartItems"></div>
+    <p style="margin:12px 0;font-weight:800;font-size:16px;">المجموع: <span id="cartTotal">0</span> د.ع</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <input type="text" id="cName" class="field" placeholder="الاسم الكامل">
+      <input type="tel" id="cPhone" class="field" placeholder="رقم الهاتف">
+      <input type="text" id="cAddr" class="field" placeholder="العنوان (النجف الأشرف - حي الوفاء - ...)">
+    </div>
+    <button type="button" class="btn-purple" style="width:100%;margin-top:12px;" onclick="orderWA()">إرسال الطلب عبر واتساب</button>
+  </div>
+
+  <!-- خانة البحث وأسفلها مباشرة أزرار الأقسام (فوق العد التنازلي) -->
+  <div class="box">
+    <input type="text" id="qSearch" class="search-input" placeholder="ابحث عن منتج..." oninput="setSearch(this.value)">
+    <div id="catBtns" class="cats"></div>
+  </div>
+
+  <!-- فيكة العد التنازلي لرأس السنة 2027 -->
+  <div id="newYearCountdown" class="ny-box">
+    <div class="ny-tag">✦ استقبال عام 2027 ✦</div>
+    <div class="ny-title">العد التنازلي لرأس السنة 2027</div>
+    <div class="ny-sub">عام جديد... بعناية متجددة من Dr Samah Store</div>
+    <div class="ny-grid">
+      <div class="ny-cell">
+        <div id="nyDays" class="ny-num">00</div>
+        <div class="ny-lbl">يوم</div>
+      </div>
+      <div class="ny-cell">
+        <div id="nyHours" class="ny-num">00</div>
+        <div class="ny-lbl">ساعة</div>
+      </div>
+      <div class="ny-cell">
+        <div id="nyMins" class="ny-num">00</div>
+        <div class="ny-lbl">دقيقة</div>
+      </div>
+      <div class="ny-cell">
+        <div id="nySecs" class="ny-num">00</div>
+        <div class="ny-lbl">ثانية</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- لوحة الترحيب الثابتة متضمنة أيقونات الحسابات 4D -->
+  <div class="welcome-banner">
+    <h2>أهلاً بكم في Dr Samah Store</h2>
+    <p>عناية بالبشرة والشعر والجسم، مكملات غذائية، أجهزة ومستلزمات طبية، ومستلزمات وحليب الأطفال</p>
+    <div class="social-row-4d">
+      <a class="icon-4d av-wa" href="https://wa.me/9647859232849" target="_blank" rel="noopener" title="واتساب" aria-label="واتساب">
+        <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42zm-8.46 18.35h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.86 9.86 0 0 1-1.51-5.32c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+      </a>
+      <a class="icon-4d av-ig" href="https://www.instagram.com/samah_pharmacy?avpt=cnZrNnB5NjQyaHNw" target="_blank" rel="noopener" title="إنستغرام" aria-label="إنستغرام">
+        <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+      </a>
+      <a class="icon-4d av-tt" href="https://www.tiktok.com/@dr_samah.kareem?_r=1&_t=ZS-9C8kohX0B2w" target="_blank" rel="noopener" title="تيكتوك" aria-label="تيكتوك">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+      <a class="icon-4d av-fb" href="https://www.facebook.com/" target="_blank" rel="noopener" title="فيسبوك" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- لوحة الإعلانات الاحترافية أسفل لوحة الترحيب مباشرة -->
+  <div id="adBoardBox" class="ad-board hidden">
+    <div id="adBoardInner" class="ad-board-inner">
+      <div class="ad-details">
+        <span id="adBadge" class="discount-tag hidden"></span>
+        <h3 id="adHeading"></h3>
+        <p id="adDesc"></p>
+        <div id="adPriceBox" class="ad-price-box hidden">
+          <span id="adOldPrice" class="old-price hidden"></span>
+          <span id="adNewPrice" class="new-price"></span>
+        </div>
+      </div>
+      <div id="adMedia" class="ad-media hidden">
+        <img id="adPic" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- لوحة إعلانات منتجات فقط أسفل لوحة الترحيب -->
+  <div id="productAdsBox" class="box hidden">
+    <div class="sec-title">
+      <span>إعلانات المنتجات</span>
+      <span class="badge">منتجات مختارة</span>
+    </div>
+    <div id="productAdsGrid" class="grid"></div>
+  </div>
+
+  <!-- مختارات من كل الأقسام -->
+  <div id="showcaseBox" class="box hidden">
+    <div class="sec-title"><span>مختارات من كل الأقسام</span></div>
+    <div id="showcaseGrid" class="grid"></div>
+  </div>
+
+  <!-- عرض المنتجات -->
+  <div class="box">
+    <div class="sec-title">
+      <span id="activeCatTitle">جميع المنتجات</span>
+      <span id="prodCounter" class="badge">0 منتج</span>
+    </div>
+    <div id="prodGrid" class="grid"></div>
+    <p id="noProdMsg" class="hidden" style="text-align:center;color:#64748b;padding:24px 0;font-weight:700;">لا توجد منتجات في هذا القسم حالياً</p>
+  </div>
+
+</div>
+
+<footer>
+  <div>Dr Samah Store</div>
+  <div>النجف الأشرف - حي الوفاء - سايدين جامعة وفاء</div>
+</footer>
+
+<script>
+var WA = "9647859232849";
+var PASS = "samahhidstore10";
+var DEF_NEWS = "✦ أهلاً بكم في Dr Samah Store — عناية متكاملة بالبشرة والشعر والصحة والجمال ✦";
+var CATS = ["الكل","عناية بالبشرة","عناية بالشعر","عناية بالجسم","مكملات غذائية","أجهزة طبية","مستلزمات طبية","مستلزمات أطفال","حليب أطفال"];
+
+// موعد رأس السنة 2027 - بعدها يختفي العداد وينحذف تلقائياً من الصفحة
+var NEW_YEAR_TARGET = new Date("2027-01-01T00:00:00").getTime();
+var nyTimer = null;
+function pad2(n) { return n < 10 ? "0" + n : String(n); }
+function updateNewYearCountdown() {
+  var box = document.getElementById("newYearCountdown");
+  if (!box) return;
+  var diff = NEW_YEAR_TARGET - Date.now();
+  if (diff <= 0) {
+    box.remove();
+    if (nyTimer) clearInterval(nyTimer);
+    return;
+  }
+  var days = Math.floor(diff / 86400000);
+  var hours = Math.floor((diff % 86400000) / 3600000);
+  var mins = Math.floor((diff % 3600000) / 60000);
+  var secs = Math.floor((diff % 60000) / 1000);
+  document.getElementById("nyDays").textContent = pad2(days);
+  document.getElementById("nyHours").textContent = pad2(hours);
+  document.getElementById("nyMins").textContent = pad2(mins);
+  document.getElementById("nySecs").textContent = pad2(secs);
+}
+updateNewYearCountdown();
+nyTimer = setInterval(updateNewYearCountdown, 1000);
+
+var mem = { prods:[], bans:[], cart:[], msgs:[], news:DEF_NEWS };
+function readData(k) {
+  try { var v = window.localStorage.getItem("dss_" + k); return v ? JSON.parse(v) : mem[k]; }
+  catch (e) { return mem[k]; }
+}
+function writeData(k, v) {
+  mem[k] = v;
+  try { window.localStorage.setItem("dss_" + k, JSON.stringify(v)); } catch (e) {}
+}
+
+var prods = readData("prods");
+var bans = readData("bans");
+var cart = readData("cart");
+var msgs = readData("msgs");
+var newsText = readData("news") || DEF_NEWS;
+var curCat = "الكل";
+var curSearch = "";
+var banIdx = 0;
+var adminOk = false;
+
+function refreshAllViews() {
+  renderNews();
+  renderAdBoardContent();
+  drawProductAds();
+  drawShowcase();
+  drawProds();
+  drawBadges();
+  if (adminOk) {
+    drawAdminProds();
+    drawAdminBans();
+    drawAdminMsgs();
+  }
+}
+
+function renderNews() {
+  var txt = newsText || DEF_NEWS;
+  var seg = '<span class="news-item">' + txt + '</span>';
+  document.getElementById("newsTrack").innerHTML = seg + seg + seg + seg;
+  var inp = document.getElementById("newsInput");
+  if (inp) inp.value = txt;
+}
+function saveNews() {
+  var v = document.getElementById("newsInput").value.trim();
+  if (!v) return alert("يرجى إدخال عبارة شريط النشرة");
+  newsText = v;
+  writeData("news", newsText);
+  saveCloudField("news", { text: newsText });
+  renderNews();
+  document.getElementById("newsSavedMsg").classList.remove("hidden");
+}
+function resetNews() {
+  newsText = DEF_NEWS;
+  writeData("news", newsText);
+  saveCloudField("news", { text: newsText });
+  renderNews();
+  document.getElementById("newsSavedMsg").classList.remove("hidden");
+}
+
+function openBox(id) {
+  ["loginSection","adminSection","talkSection","cartSection"].forEach(function(x){
+    document.getElementById(x).classList.add("hidden");
+  });
+  var el = document.getElementById(id);
+  el.classList.remove("hidden");
+  el.scrollIntoView({ behavior:"smooth" });
+}
+function hideBox(id) { document.getElementById(id).classList.add("hidden"); }
+
+function buildCats() {
+  var cBox = document.getElementById("catBtns");
+  var sel = document.getElementById("pCat");
+  cBox.innerHTML = "";
+  sel.innerHTML = "";
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cat-btn" + (c === curCat ? " active" : "");
+    b.textContent = c;
+    b.onclick = function(){
+      curCat = c;
+      document.getElementById("activeCatTitle").textContent = (c === "الكل" ? "جميع المنتجات" : c);
+      buildCats();
+      drawProds();
+    };
+    cBox.appendChild(b);
+    if (c !== "الكل") {
+      var op = document.createElement("option");
+      op.value = c;
+      op.textContent = c;
+      sel.appendChild(op);
+    }
+  });
+}
+
+function setSearch(v) { curSearch = (v || "").trim().toLowerCase(); drawProds(); }
+
+// لوحة الإعلانات الاحترافية أسفل لوحة الترحيب الثابتة
+function renderAdBoardContent() {
+  var box = document.getElementById("adBoardBox");
+  var inner = document.getElementById("adBoardInner");
+  if (!bans.length) {
+    box.classList.add("hidden");
+    return;
+  }
+  box.classList.remove("hidden");
+  if (banIdx >= bans.length) banIdx = 0;
+  var item = bans[banIdx];
+
+  document.getElementById("adHeading").textContent = item.title;
+  document.getElementById("adDesc").textContent = item.sub || "";
+
+  var badgeEl = document.getElementById("adBadge");
+  if (item.badge) { badgeEl.textContent = item.badge; badgeEl.classList.remove("hidden"); }
+  else { badgeEl.classList.add("hidden"); }
+
+  var priceBox = document.getElementById("adPriceBox");
+  var oldEl = document.getElementById("adOldPrice");
+  var newEl = document.getElementById("adNewPrice");
+  if (item.price || item.oldPrice) {
+    priceBox.classList.remove("hidden");
+    newEl.textContent = item.price || "";
+    if (item.oldPrice) { oldEl.textContent = item.oldPrice; oldEl.classList.remove("hidden"); }
+    else { oldEl.classList.add("hidden"); }
+  } else {
+    priceBox.classList.add("hidden");
+  }
+
+  var mediaEl = document.getElementById("adMedia");
+  var pic = document.getElementById("adPic");
+  if (item.img) {
+    pic.src = item.img;
+    mediaEl.classList.remove("hidden");
+    inner.classList.add("has-img");
+  } else {
+    mediaEl.classList.add("hidden");
+    inner.classList.remove("has-img");
+  }
+}
+function drawAdBoard() {
+  if (!bans.length) {
+    document.getElementById("adBoardBox").classList.add("hidden");
+    return;
+  }
+  var inner = document.getElementById("adBoardInner");
+  inner.classList.add("ad-board-slide-out");
+  setTimeout(function(){
+    renderAdBoardContent();
+    inner.classList.remove("ad-board-slide-out");
+  }, 220);
+}
+setInterval(function(){
+  if (bans.length > 1) {
+    banIdx = (banIdx + 1) % bans.length;
+    drawAdBoard();
+  }
+}, 3000);
+
+function cardHTML(p) {
+  var img = p.img || "https://via.placeholder.com/300x300/fae8ff/701a75?text=Dr+Samah+Store";
+  var st = p.stock ? "" : " (نفذت الكمية)";
+  var dis = p.stock ? "" : "disabled";
+  return '<div class="card">' +
+    '<div><img class="thumb" src="' + img + '" alt="">' +
+    '<div style="margin-top:8px;"><span class="badge">' + p.cat + '</span></div>' +
+    '<div class="prod-name" style="margin-top:6px;">' + p.name + st + '</div>' +
+    '<div class="prod-desc">' + (p.desc || "") + '</div></div>' +
+    '<div class="price-row"><span class="price">' + Number(p.price).toLocaleString() + ' د.ع</span>' +
+    '<button type="button" class="btn-purple" ' + dis + ' onclick="addCart(\'' + p.id + '\')">أضف</button></div></div>';
+}
+
+function drawProductAds() {
+  var box = document.getElementById("productAdsBox");
+  var grid = document.getElementById("productAdsGrid");
+  var available = prods.filter(function(p){ return p.stock; });
+  if (!available.length) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  grid.innerHTML = available.slice(0, 4).map(cardHTML).join("");
+}
+
+function drawShowcase() {
+  var box = document.getElementById("showcaseBox");
+  var grid = document.getElementById("showcaseGrid");
+  if (!prods.length) { box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  var picks = [];
+  CATS.forEach(function(c){
+    if (c === "الكل") return;
+    var found = prods.find(function(x){ return x.cat === c; });
+    if (found) picks.push(found);
+  });
+  grid.innerHTML = picks.slice(0, 8).map(cardHTML).join("");
+}
+
+function drawProds() {
+  var grid = document.getElementById("prodGrid");
+  var empty = document.getElementById("noProdMsg");
+  var list = prods.filter(function(p){
+    var okC = (curCat === "الكل" || p.cat === curCat);
+    var okS = (!curSearch || (p.name && p.name.toLowerCase().indexOf(curSearch) !== -1) || (p.desc && p.desc.toLowerCase().indexOf(curSearch) !== -1));
+    return okC && okS;
+  });
+  document.getElementById("prodCounter").textContent = list.length + " منتج";
+  if (!list.length) { grid.innerHTML = ""; empty.classList.remove("hidden"); return; }
+  empty.classList.add("hidden");
+  grid.innerHTML = list.map(cardHTML).join("");
+}
+
+function addCart(id) {
+  var p = prods.find(function(x){ return x.id === id; });
+  if (!p) return;
+  var ex = cart.find(function(x){ return x.id === id; });
+  if (ex) ex.qty += 1;
+  else cart.push({ id:p.id, name:p.name, price:Number(p.price), qty:1 });
+  drawCart();
+}
+function chgQty(id, d) {
+  var i = cart.findIndex(function(x){ return x.id === id; });
+  if (i === -1) return;
+  cart[i].qty += d;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  drawCart();
+}
+function drawCart() {
+  writeData("cart", cart);
+  var cnt = 0, tot = 0, html = "";
+  cart.forEach(function(it){
+    cnt += it.qty;
+    tot += it.price * it.qty;
+    html += '<div class="list-item"><div><b>' + it.name + '</b><div>' + (it.price*it.qty).toLocaleString() + ' د.ع</div></div>' +
+      '<div><button type="button" class="btn-edit" onclick="chgQty(\'' + it.id + '\',1)">+</button> ' +
+      '<b>' + it.qty + '</b> ' +
+      '<button type="button" class="btn-danger" onclick="chgQty(\'' + it.id + '\',-1)">-</button></div></div>';
+  });
+  document.getElementById("cartCount").textContent = cnt;
+  document.getElementById("cartTotal").textContent = tot.toLocaleString();
+  document.getElementById("cartItems").innerHTML = html || "<p style='color:#64748b'>السلة فارغة</p>";
+}
+function orderWA() {
+  if (!cart.length) return alert("السلة فارغة");
+  var n = document.getElementById("cName").value.trim();
+  var ph = document.getElementById("cPhone").value.trim();
+  var ad = document.getElementById("cAddr").value.trim();
+  if (!n || !ph || !ad) return alert("يرجى ملء الاسم والرقم والعنوان");
+  var m = "*طلب جديد - Dr Samah Store*\nالاسم: " + n + "\nالهاتف: " + ph + "\nالعنوان: " + ad + "\n\nالمنتجات:\n";
+  var tot = 0;
+  cart.forEach(function(it, idx){
+    var s = it.price * it.qty; tot += s;
+    m += (idx+1) + ". " + it.name + " (" + it.qty + ") = " + s.toLocaleString() + " د.ع\n";
+  });
+  m += "\nالمجموع: " + tot.toLocaleString() + " د.ع";
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(m), "_blank");
+}
+
+function sendMsg(waToo) {
+  var n = document.getElementById("msgName").value.trim();
+  var ph = document.getElementById("msgPhone").value.trim();
+  var tx = document.getElementById("msgText").value.trim();
+  if (!n || !ph || !tx) return alert("يرجى إدخال الاسم والرقم والرسالة");
+  msgs.unshift({ id:"m"+Date.now(), name:n, phone:ph, text:tx, time:new Date().toLocaleString("ar-IQ"), unread:true });
+  writeData("msgs", msgs);
+  saveCloudField("msgs", { items: msgs });
+  drawBadges();
+  drawAdminMsgs();
+  document.getElementById("talkDone").classList.remove("hidden");
+  document.getElementById("msgName").value = "";
+  document.getElementById("msgPhone").value = "";
+  document.getElementById("msgText").value = "";
+  if (waToo) {
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent("*رسالة لصاحب Dr Samah Store*\nالاسم: " + n + "\nالرقم: " + ph + "\nالرسالة: " + tx), "_blank");
+  }
+}
+function drawBadges() {
+  var u = msgs.filter(function(x){ return x.unread; }).length;
+  document.getElementById("unreadCount").textContent = u;
+}
+
+function openAdmin() {
+  if (adminOk) {
+    openBox("adminSection");
+    drawAdminProds(); drawAdminBans(); drawAdminMsgs();
+    return;
+  }
+  document.getElementById("passErr").classList.add("hidden");
+  document.getElementById("adminPass").value = "";
+  openBox("loginSection");
+  document.getElementById("adminPass").focus();
+}
+function checkPass() {
+  if (document.getElementById("adminPass").value.trim() === PASS) {
+    adminOk = true;
+    openBox("adminSection");
+    drawAdminProds(); drawAdminBans(); drawAdminMsgs();
+  } else {
+    document.getElementById("passErr").classList.remove("hidden");
+  }
+}
+function showAdminTab(t) {
+  ["tabProd","tabBan","tabNews","tabMsg"].forEach(function(id){
+    document.getElementById(id).classList.toggle("hidden", id !== t);
+  });
+  if (t === "tabNews") {
+    document.getElementById("newsInput").value = newsText || DEF_NEWS;
+    document.getElementById("newsSavedMsg").classList.add("hidden");
+  }
+  if (t === "tabMsg") {
+    msgs.forEach(function(m){ m.unread = false; });
+    writeData("msgs", msgs);
+    saveCloudField("msgs", { items: msgs });
+    drawBadges();
+    drawAdminMsgs();
+  }
+}
+
+function saveProd() {
+  var id = document.getElementById("editId").value;
+  var name = document.getElementById("pName").value.trim();
+  var price = document.getElementById("pPrice").value.trim();
+  var cat = document.getElementById("pCat").value;
+  var img = document.getElementById("pImg").value.trim();
+  var desc = document.getElementById("pDesc").value.trim();
+  var stock = document.getElementById("pStock").value === "1";
+  if (!name || !price) return alert("أدخل اسم المنتج وسعره");
+  if (id) {
+    var i = prods.findIndex(function(x){ return x.id === id; });
+    if (i !== -1) prods[i] = { id:id, name:name, price:Number(price), cat:cat, img:img, desc:desc, stock:stock };
+  } else {
+    prods.unshift({ id:"p"+Date.now()+Math.random().toString(36).slice(2,5), name:name, price:Number(price), cat:cat, img:img, desc:desc, stock:stock });
+  }
+  writeData("prods", prods);
+  saveCloudField("prods", { items: prods });
+  resetProdForm();
+  drawProductAds(); drawShowcase(); drawProds(); drawAdminProds();
+}
+function editProd(id) {
+  var p = prods.find(function(x){ return x.id === id; });
+  if (!p) return;
+  document.getElementById("editId").value = p.id;
+  document.getElementById("pName").value = p.name;
+  document.getElementById("pPrice").value = p.price;
+  document.getElementById("pCat").value = p.cat;
+  document.getElementById("pImg").value = p.img || "";
+  document.getElementById("pDesc").value = p.desc || "";
+  document.getElementById("pStock").value = p.stock ? "1" : "0";
+  document.getElementById("prodFormTitle").textContent = "تعديل المنتج";
+  document.getElementById("cancelEdit").classList.remove("hidden");
+}
+function resetProdForm() {
+  document.getElementById("editId").value = "";
+  document.getElementById("pName").value = "";
+  document.getElementById("pPrice").value = "";
+  document.getElementById("pImg").value = "";
+  document.getElementById("pDesc").value = "";
+  document.getElementById("pStock").value = "1";
+  document.getElementById("prodFormTitle").textContent = "إضافة منتج جديد";
+  document.getElementById("cancelEdit").classList.add("hidden");
+}
+function delProd(id) {
+  prods = prods.filter(function(x){ return x.id !== id; });
+  writeData("prods", prods);
+  saveCloudField("prods", { items: prods });
+  drawProductAds(); drawShowcase(); drawProds(); drawAdminProds();
+}
+function drawAdminProds() {
+  var el = document.getElementById("adminProdList");
+  if (!prods.length) { el.innerHTML = "<p style='color:#64748b'>لا توجد منتجات</p>"; return; }
+  el.innerHTML = prods.map(function(p){
+    return '<div class="list-item"><div><b>' + p.name + '</b> (' + p.cat + ') - ' + Number(p.price).toLocaleString() + ' د.ع</div>' +
+      '<div><button type="button" class="btn-edit" onclick="editProd(\'' + p.id + '\')">تعديل</button> ' +
+      '<button type="button" class="btn-danger" onclick="delProd(\'' + p.id + '\')">حذف</button></div></div>';
+  }).join("");
+}
+
+function addBan() {
+  var t = document.getElementById("bTitle").value.trim();
+  var s = document.getElementById("bSub").value.trim();
+  var img = document.getElementById("bImg").value.trim();
+  var price = document.getElementById("bPrice").value.trim();
+  var oldPrice = document.getElementById("bOldPrice").value.trim();
+  var badge = document.getElementById("bBadge").value.trim();
+  if (!t) return alert("أدخل عنوان الإعلان");
+  bans.unshift({ id:"b"+Date.now(), title:t, sub:s, img:img, price:price, oldPrice:oldPrice, badge:badge });
+  writeData("bans", bans);
+  saveCloudField("bans", { items: bans });
+  document.getElementById("bTitle").value = "";
+  document.getElementById("bSub").value = "";
+  document.getElementById("bImg").value = "";
+  document.getElementById("bPrice").value = "";
+  document.getElementById("bOldPrice").value = "";
+  document.getElementById("bBadge").value = "";
+  banIdx = 0;
+  renderAdBoardContent(); drawAdminBans();
+}
+function delBan(id) {
+  bans = bans.filter(function(x){ return x.id !== id; });
+  writeData("bans", bans);
+  saveCloudField("bans", { items: bans });
+  banIdx = 0;
+  renderAdBoardContent(); drawAdminBans();
+}
+function drawAdminBans() {
+  var el = document.getElementById("adminBanList");
+  if (!bans.length) { el.innerHTML = "<p style='color:#64748b'>لا توجد إعلانات مضافة</p>"; return; }
+  el.innerHTML = bans.map(function(b){
+    var extra = [b.badge, b.price].filter(Boolean).join(" | ");
+    return '<div class="list-item"><div><b>' + b.title + '</b>' + (extra ? ' <span class="badge">' + extra + '</span>' : '') + '<div>' + (b.sub||"") + '</div></div>' +
+      '<button type="button" class="btn-danger" onclick="delBan(\'' + b.id + '\')">حذف</button></div>';
+  }).join("");
+}
+
+function delMsg(id) {
+  msgs = msgs.filter(function(x){ return x.id !== id; });
+  writeData("msgs", msgs);
+  saveCloudField("msgs", { items: msgs });
+  drawBadges(); drawAdminMsgs();
+}
+function drawAdminMsgs() {
+  var el = document.getElementById("adminMsgList");
+  if (!msgs.length) { el.innerHTML = "<p style='color:#64748b'>لا توجد رسائل واردة</p>"; return; }
+  el.innerHTML = msgs.map(function(m){
+    return '<div class="list-item"><div><b>الاسم: ' + m.name + '</b> | <b>الرقم: ' + m.phone + '</b>' +
+      '<div style="margin-top:4px;">' + m.text + '</div>' +
+      '<small style="color:#64748b">' + m.time + '</small></div>' +
+      '<button type="button" class="btn-danger" onclick="delMsg(\'' + m.id + '\')">حذف</button></div>';
+  }).join("");
+}
+
+// دالة افتراضية تُستبدل تلقائياً عند تحميل Firebase Firestore
+window.saveCloudField = function() {};
+
+buildCats();
+renderNews();
+renderAdBoardContent();
+drawProductAds();
+drawShowcase();
+drawProds();
+drawCart();
+drawBadges();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC60cIZSHMjNenhWOSKpafpnKuZtMBIBcw",
+  authDomain: "samah-pharmacy-49b0f.firebaseapp.com",
+  projectId: "samah-pharmacy-49b0f",
+  storageBucket: "samah-pharmacy-49b0f.firebasestorage.app",
+  messagingSenderId: "241974118961",
+  appId: "1:241974118961:web:b6cc70ea5ff0b8f47e6310",
+  measurementId: "G-34T840P03Z"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const storeRef = doc(db, "drSamahStore", "mainState");
+
+window.saveCloudField = function(key, valueObj) {
+  setDoc(storeRef, { [key]: valueObj }, { merge: true }).catch(function(err) {
+    console.error("Firestore write error:", err);
+  });
+};
+
+// قراءة ومزامنة فورية للبيانات من Firestore
+getDoc(storeRef).then(function(snap) {
+  if (!snap.exists()) {
+    setDoc(storeRef, {
+      prods: { items: prods },
+      bans: { items: bans },
+      msgs: { items: msgs },
+      news: { text: newsText }
+    }).catch(function() {});
+  }
+}).catch(function() {});
+
+onSnapshot(storeRef, function(snap) {
+  if (!snap.exists()) return;
+  const data = snap.data() || {};
+
+  if (data.prods && Array.isArray(data.prods.items)) {
+    prods = data.prods.items;
+    writeData("prods", prods);
+  }
+  if (data.bans && Array.isArray(data.bans.items)) {
+    bans = data.bans.items;
+    writeData("bans", bans);
+  }
+  if (data.msgs && Array.isArray(data.msgs.items)) {
+    msgs = data.msgs.items;
+    writeData("msgs", msgs);
+  }
+  if (data.news && typeof data.news.text === "string" && data.news.text.trim()) {
+    newsText = data.news.text.trim();
+    writeData("news", newsText);
+  }
+  refreshAllViews();
+});
+</script>
+</body>
+</html>
